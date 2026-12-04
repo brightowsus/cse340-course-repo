@@ -3,7 +3,10 @@ import express from 'express';
 
 import {
     showProjectsPage,
-    showProjectDetailsPage
+    showProjectDetailsPage,
+    showNewProjectForm,
+    processNewProjectForm,
+    projectValidation
 } from './controllers/projects.js';
 
 import {
@@ -11,7 +14,9 @@ import {
     showOrganizationDetailsPage,
     showNewOrganizationForm,
     processNewOrganizationForm,
-    organizationValidation
+    organizationValidation,
+    showEditOrganizationForm ,
+    processEditOrganizationForm
 } from './controllers/organizations.js';
 
 import {
@@ -20,6 +25,17 @@ import {
 } from './controllers/categories.js';
 
 const router = express.Router();
+
+router.get('/new-project', showNewProjectForm);
+
+router.post(
+    '/new-project',
+    projectValidation,
+    processNewProjectForm
+);
+
+// Route to process the new project form
+router.post('/new-project', processNewProjectForm);
 
 // Upcoming service projects
 router.get('/projects', showProjectsPage);
@@ -41,6 +57,13 @@ router.get('/category/:id', showCategoryDetailsPage);
 
 // Display the new organization form
 router.get('/new-organization', showNewOrganizationForm);
+
+// Route to display the edit organization form
+router.get('/edit-organization/:id', showEditOrganizationForm);
+
+// Route to handle the edit organization form submission
+// Route to handle the edit organization form submission
+router.post('/edit-organization/:id', organizationValidation, processEditOrganizationForm);
 
 // Validate and process the submitted organization form
 router.post(

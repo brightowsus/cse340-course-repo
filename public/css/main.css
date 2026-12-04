@@ -300,7 +300,6 @@ main > p:last-child a {
     text-decoration: none;
     border-radius: 8px;
     box-shadow: 0 3px 8px rgba(29, 78, 216, 0.2);
-    transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
 main > p:last-child a:hover {
@@ -337,5 +336,103 @@ main > p:last-child a:focus-visible {
         width: 100%;
         box-sizing: border-box;
         text-align: center;
+    }
+}
+
+
+/* ================================
+   Edit Organization Form
+   ================================ */
+
+main form {
+    max-width: 650px;
+    margin: 2rem auto 0;
+    text-align: left;
+}
+
+main form .form-group {
+    margin-bottom: 1.5rem;
+}
+
+main form label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #183153;
+    font-size: 1rem;
+}
+
+main form input,
+main form textarea {
+    display: block;
+    width: 100%;
+    padding: 12px 14px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 1rem;
+    color: #243047;
+    background-color: #f9fafb;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+main form textarea {
+    min-height: 150px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+main form input:focus,
+main form textarea:focus {
+    outline: none;
+    border-color: #1d4ed8;
+    box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.15);
+    background-color: #ffffff;
+}
+
+/* Update Organization button */
+main form button[type="submit"] {
+    display: inline-block;
+    width: 100%;
+    padding: 14px 20px;
+    margin-top: 10px;
+    background-color: #123b5d;
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+main form button[type="submit"]:hover {
+    background-color: #245b7a;
+    transform: translateY(-2px);
+}
+
+main form button[type="submit"]:focus-visible {
+    outline: 3px solid #f4b942;
+    outline-offset: 3px;
+}
+
+main form button[type="submit"]:active {
+    transform: translateY(0);
+}
+
+/* Responsive form styles */
+@media (max-width: 600px) {
+    main form {
+        width: 100%;
+        margin-top: 1.5rem;
+    }
+
+    main form input,
+    main form textarea {
+        font-size: 16px;
+    }
+
+    main form button[type="submit"] {
+        padding: 12px 16px;
     }
 }

@@ -1,4 +1,4 @@
- <%- include('partials/header') %>
+<%- include('partials/header') %>
 
 <main>
   <h1><%= title %></h1>
@@ -6,13 +6,7 @@
   <form action="/new-organization" method="POST">
     <div class="form-group">
       <label for="name">Organization Name</label>
-      <input
-        type="text"
-        id="name"
-        name="name"
-        required
-        maxlength="150"
-      />
+      <input type="text" id="name" name="name" required maxlength="150" />
     </div>
 
     <div class="form-group">
@@ -26,24 +20,19 @@
     </div>
 
     <div class="form-group">
-      <label for="contact_email">Contact Email</label>
+      <label for="contactEmail">Contact Email</label>
+      <input type="email" id="contactEmail" name="contactEmail" required />
+    </div>
+    <div class="form-group">
+      <label for="logo_filename">Logo Filename</label>
       <input
-        type="email"
-        id="contact_email"
-        name="contact_email"
+        type="text"
+        id="logo_filename"
+        name="logo_filename"
+        value="placeholder-logo.png"
         required
       />
     </div>
-    <div class="form-group">
-  <label for="logo_filename">Logo Filename</label>
-  <input
-    type="text"
-    id="logo_filename"
-    name="logo_filename"
-    value="placeholder-logo.png"
-    required
-  />
-</div>
 
     <button type="submit">Create Organization</button>
   </form>
