@@ -1,0 +1,90 @@
+
+<%- include('partials/header') %>
+
+<main class="edit-project-page">
+    <h1>Edit Service Project</h1>
+
+    <p>Update the information below to make changes to this service project.</p>
+
+    <form
+        action="/edit-project/<%= project.project_id %>"
+        method="POST"
+    >
+        <div class="form-group">
+            <label for="title">Project Title</label>
+            <input
+                type="text"
+                id="title"
+                name="title"
+                value="<%= project.title %>"
+                required
+                minlength="3"
+                maxlength="200"
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="description">Project Description</label>
+            <textarea
+                id="description"
+                name="description"
+                rows="5"
+                maxlength="1000"
+                required
+            ><%= project.description %></textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="location">Project Location</label>
+            <input
+                type="text"
+                id="location"
+                name="location"
+                value="<%= project.location %>"
+                maxlength="200"
+                required
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="date">Project Date</label>
+            <input
+                type="date"
+                id="date"
+                name="date"
+                value="<%= new Date(project.date).toISOString().split('T')[0] %>"
+                required
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="organizationId">Partner Organization</label>
+            <select
+                id="organizationId"
+                name="organizationId"
+                required
+            >
+                <option value="">Select an organization</option>
+
+                <% organizations.forEach(organization => { %>
+                    <option
+                        value="<%= organization.organization_id %>"
+                        <%= organization.organization_id === project.organization_id ? 'selected' : '' %>
+                    >
+                        <%= organization.name %>
+                    </option>
+                <% }) %>
+            </select>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit">Save Changes</button>
+
+            <a href="/project/<%= project.project_id %>" class="cancel-button">
+                Cancel
+            </a>
+        </div>
+    </form>
+</main>
+
+<%- include('partials/footer') %>

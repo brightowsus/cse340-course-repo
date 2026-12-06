@@ -1,29 +1,74 @@
 
 <%- include('partials/header') %>
 
-<main>
-    <h1><%= category.name %></h1>
+<main class="category-details-page">
 
-    <h2>Projects in This Category</h2>
+    <div class="category-details-header">
+        <div>
+            <h1><%= category.name %></h1>
+            <p>Explore service projects under this category.</p>
+        </div>
 
-    <% if (projects.length === 0) { %>
-        <p>No projects are currently assigned to this category.</p>
-    <% } else { %>
-        <ul>
-            <% projects.forEach(project => { %>
-                <li>
-                    <a href="/project/<%= project.project_id %>">
-                        <%= project.title %>
-                    </a>
-                    <p><%= project.description %></p>
-                    <p>Location: <%= project.location %></p>
-                    <p>Date: <%= new Date(project.date).toLocaleDateString() %></p>
-                </li>
-            <% }) %>
-        </ul>
-    <% } %>
+        <a
+            href="/edit-category/<%= category.category_id %>"
+            class="edit-category-btn"
+        >
+            Edit Category
+        </a>
+    </div>
 
-    <p><a href="/categories">Back to All Categories</a></p>
+    <section class="category-projects">
+        <h2>Projects in This Category</h2>
+
+        <% if (projects.length === 0) { %>
+            <p class="no-category-projects">
+                No projects are currently assigned to this category.
+            </p>
+        <% } else { %>
+            <ul class="category-project-list">
+                <% projects.forEach(project => { %>
+                    <li class="category-project-item">
+
+                        <div class="category-project-info">
+                            <a
+                                href="/project/<%= project.project_id %>"
+                                class="category-project-title"
+                            >
+                                <%= project.title %>
+                            </a>
+
+                            <p><%= project.description %></p>
+
+                            <div class="category-project-meta">
+                                <span>
+                                    <strong>Location:</strong>
+                                    <%= project.location %>
+                                </span>
+
+                                <span>
+                                    <strong>Date:</strong>
+                                    <%= new Date(project.date).toLocaleDateString() %>
+                                </span>
+                            </div>
+                        </div>
+
+                        <a
+                            href="/project/<%= project.project_id %>"
+                            class="view-category-project-btn"
+                        >
+                            View Project
+                        </a>
+
+                    </li>
+                <% }) %>
+            </ul>
+        <% } %>
+    </section>
+
+    <p class="category-back-link">
+        <a href="/categories">← Back to All Categories</a>
+    </p>
+
 </main>
 
 <%- include('partials/footer') %>

@@ -1,0 +1,90 @@
+
+<%- include('partials/header') %>
+
+<main class="assign-categories-page">
+
+    <div class="assignment-header">
+        <span class="page-label">PROJECT MANAGEMENT</span>
+
+        <h1><%= projectDetails.title %></h1>
+
+        <h2>Assign Categories</h2>
+
+        <p>
+            Select the categories that best describe this service project.
+            You can select multiple categories.
+        </p>
+    </div>
+
+    <form
+        class="category-assignment-form"
+        action="/assign-categories/<%= projectId %>"
+        method="POST"
+    >
+
+        <div class="category-section-header">
+            <h3>Available Categories</h3>
+            <span class="selection-hint">Select all that apply</span>
+        </div>
+
+        <div class="category-grid">
+
+            <% if (categories.length === 0) { %>
+
+                <div class="empty-categories">
+                    <p>No categories are currently available.</p>
+                </div>
+
+            <% } else { %>
+
+                <% categories.forEach(category => { %>
+
+                    <label
+                        class="category-option"
+                        for="category-<%= category.category_id %>"
+                    >
+
+                        <input
+                            type="checkbox"
+                            id="category-<%= category.category_id %>"
+                            name="categoryIds"
+                            value="<%= category.category_id %>"
+                            <%= assignedCategories.some(
+                                ac => String(ac.category_id) === String(category.category_id)
+                            ) ? 'checked' : '' %>
+                        >
+
+                        <span class="custom-checkbox"></span>
+
+                        <span class="category-name">
+                            <%= category.name %>
+                        </span>
+
+                    </label>
+
+                <% }); %>
+
+            <% } %>
+
+        </div>
+
+        <div class="assignment-actions">
+
+            <button type="submit" class="update-categories-btn">
+                Update Categories
+            </button>
+
+            <a
+                href="/project/<%= projectId %>"
+                class="cancel-categories-btn"
+            >
+                Cancel
+            </a>
+
+        </div>
+
+    </form>
+
+</main>
+
+<%- include('partials/footer') %>

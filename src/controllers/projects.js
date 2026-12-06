@@ -3,7 +3,8 @@ import { body, validationResult } from 'express-validator';
 import {
     getUpcomingProjects,
     getProjectDetails,
-    createProject
+    createProject,
+    updateProject
 } from '../models/projects.js';
 
 import {
@@ -13,7 +14,6 @@ import {
 import {
     getAllOrganizations
 } from '../models/organizations.js';
-
 
 
 const projectValidation = [
@@ -50,6 +50,8 @@ const projectValidation = [
 
 const NUMBER_OF_UPCOMING_PROJECTS = 5;
 
+
+// Display upcoming service projects
 const showProjectsPage = async (req, res, next) => {
     try {
         const projects = await getUpcomingProjects(NUMBER_OF_UPCOMING_PROJECTS);
@@ -63,6 +65,8 @@ const showProjectsPage = async (req, res, next) => {
     }
 };
 
+
+// Display details of one service project
 const showProjectDetailsPage = async (req, res, next) => {
     try {
         const { id } = req.params;
@@ -87,6 +91,8 @@ const showProjectDetailsPage = async (req, res, next) => {
     }
 };
 
+
+// Display the new project form
 const showNewProjectForm = async (req, res, next) => {
     try {
         const organizations = await getAllOrganizations();
@@ -98,6 +104,8 @@ const showNewProjectForm = async (req, res, next) => {
     }
 };
 
+
+// Process the new project form
 const processNewProjectForm = async (req, res) => {
     const { title, description, location, date, organizationId } = req.body;
 
@@ -119,10 +127,64 @@ const processNewProjectForm = async (req, res) => {
     }
 };
 
+
+// Display the edit project form
+const showEditProjectForm = async (req, res, next) => {
+    try {
+        const { id } = req.params;
+
+        const project = await getProjectDetails(id);
+
+        if (!project) {
+            return res.status(404).render('errors/404', {
+                title: 'Page Not Found'
+            });
+        }
+
+        const organizations = await getAllOrganizations();
+
+        res.render('edit-project', {
+            title: `Edit ${project.title}`,
+            project,
+            organizations
+        });
+    } catch (error) {
+        next(error);
+    }
+};
+
+
+// Process the edit project form
+const processEditProjectForm = async (req, res) => {
+    const { id } = req.params;
+    const { title, description, location, date, organizationId } = req.body;
+
+    try {
+        const updatedProjectId = await updateProject(
+            id,
+            title,
+            description,
+            location,
+            date,
+            organizationId
+        );
+
+        req.flash('success', 'Service project updated successfully!');
+        res.redirect(`/project/${updatedProjectId}`);
+    } catch (error) {
+        console.error('Error updating service project:', error);
+        req.flash('error', 'There was an error updating the service project.');
+        res.redirect(`/edit-project/${id}`);
+    }
+};
+
+
 export {
     showProjectsPage,
     showProjectDetailsPage,
     showNewProjectForm,
     processNewProjectForm,
+    showEditProjectForm,
+    processEditProjectForm,
     projectValidation
 };

@@ -6,7 +6,9 @@ import {
     showProjectDetailsPage,
     showNewProjectForm,
     processNewProjectForm,
-    projectValidation
+    projectValidation,
+    showEditProjectForm,
+    processEditProjectForm
 } from './controllers/projects.js';
 
 import {
@@ -15,17 +17,29 @@ import {
     showNewOrganizationForm,
     processNewOrganizationForm,
     organizationValidation,
-    showEditOrganizationForm ,
+    showEditOrganizationForm,
     processEditOrganizationForm
 } from './controllers/organizations.js';
 
 import {
     showCategoriesPage,
-    showCategoryDetailsPage
+    showCategoryDetailsPage,
+    showAssignCategoriesForm,
+    processAssignCategoriesForm,
+    showNewCategoryForm,
+    processNewCategoryForm,
+    showEditCategoryForm,
+    processEditCategoryForm,
+    categoryValidation
 } from './controllers/categories.js';
 
 const router = express.Router();
 
+// =====================================
+// SERVICE PROJECTS
+// =====================================
+
+// Create new project
 router.get('/new-project', showNewProjectForm);
 
 router.post(
@@ -34,42 +48,80 @@ router.post(
     processNewProjectForm
 );
 
-// Route to process the new project form
-router.post('/new-project', processNewProjectForm);
-
-// Upcoming service projects
+// Display projects
 router.get('/projects', showProjectsPage);
-
-// Details of a single service project
 router.get('/project/:id', showProjectDetailsPage);
 
-// List all organizations
-router.get('/organizations', showOrganizationsPage);
+// Edit project
+router.get('/edit-project/:id', showEditProjectForm);
 
-// Organization details
+router.post(
+    '/edit-project/:id',
+    projectValidation,
+    processEditProjectForm
+);
+
+// =====================================
+// ORGANIZATIONS
+// =====================================
+
+// Display organizations
+router.get('/organizations', showOrganizationsPage);
 router.get('/organization/:id', showOrganizationDetailsPage);
 
-// List all categories
-router.get('/categories', showCategoriesPage);
-
-// Details of a single category
-router.get('/category/:id', showCategoryDetailsPage);
-
-// Display the new organization form
+// Create organization
 router.get('/new-organization', showNewOrganizationForm);
 
-// Route to display the edit organization form
-router.get('/edit-organization/:id', showEditOrganizationForm);
-
-// Route to handle the edit organization form submission
-// Route to handle the edit organization form submission
-router.post('/edit-organization/:id', organizationValidation, processEditOrganizationForm);
-
-// Validate and process the submitted organization form
 router.post(
     '/new-organization',
     organizationValidation,
     processNewOrganizationForm
+);
+
+// Edit organization
+router.get('/edit-organization/:id', showEditOrganizationForm);
+
+router.post(
+    '/edit-organization/:id',
+    organizationValidation,
+    processEditOrganizationForm
+);
+
+// =====================================
+// CATEGORIES
+// =====================================
+
+// Display categories
+router.get('/categories', showCategoriesPage);
+router.get('/category/:id', showCategoryDetailsPage);
+
+// Create category
+router.get('/new-category', showNewCategoryForm);
+
+router.post(
+    '/new-category',
+    categoryValidation,
+    processNewCategoryForm
+);
+
+// Edit category
+router.get('/edit-category/:id', showEditCategoryForm);
+
+router.post(
+    '/edit-category/:id',
+    categoryValidation,
+    processEditCategoryForm
+);
+
+// Assign categories to projects
+router.get(
+    '/assign-categories/:projectId',
+    showAssignCategoriesForm
+);
+
+router.post(
+    '/assign-categories/:projectId',
+    processAssignCategoriesForm
 );
 
 export default router;

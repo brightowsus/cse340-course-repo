@@ -1,40 +1,81 @@
 
 <%- include('partials/header') %>
 
-<main>
-    <h1><%= project.title %></h1>
+<main class="project-details-page">
 
-    <h2>Project Details</h2>
+    <div class="project-details-header">
+        <div>
+            <h1><%= project.title %></h1>
+            <p>View the details and categories of this service project.</p>
+        </div>
 
-    <p>
-        <strong>Description:</strong>
-        <%= project.description %>
-    </p>
-
-    <p>
-        <strong>Date:</strong>
-        <%= new Date(project.date).toLocaleDateString('en-GB') %>
-    </p>
-
-    <p>
-        <strong>Location:</strong>
-        <%= project.location %>
-    </p>
-
-    <p>
-        <strong>Partner Organization:</strong>
-        <a href="/organization/<%= project.organization_id %>">
-            <%= project.organization_name %>
+        <a
+            href="/edit-project/<%= project.project_id %>"
+            class="edit-project-details-btn"
+        >
+            Edit Project
         </a>
-    </p>
+    </div>
 
-    <section aria-labelledby="categories-heading">
-        <h2 id="categories-heading">Categories</h2>
+    <section class="project-details-section">
+        <h2>Project Details</h2>
+
+        <div class="project-information">
+
+            <div class="project-detail-item">
+                <strong>Description</strong>
+                <p><%= project.description %></p>
+            </div>
+
+            <div class="project-detail-item">
+                <strong>Date</strong>
+                <p><%= new Date(project.date).toLocaleDateString('en-GB') %></p>
+            </div>
+
+            <div class="project-detail-item">
+                <strong>Location</strong>
+                <p><%= project.location %></p>
+            </div>
+
+            <div class="project-detail-item">
+                <strong>Partner Organization</strong>
+                <p>
+                    <a href="/organization/<%= project.organization_id %>">
+                        <%= project.organization_name %>
+                    </a>
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <section
+        class="project-categories-section"
+        aria-labelledby="categories-heading"
+    >
+        <div class="project-categories-header">
+            <div>
+                <h2 id="categories-heading">Project Categories</h2>
+                <p>Categories associated with this service project.</p>
+            </div>
+
+            <a
+                href="/assign-categories/<%= project.project_id %>"
+                class="edit-project-categories-btn"
+            >
+                Edit Categories
+            </a>
+        </div>
 
         <% if (categories.length === 0) { %>
-            <p>No categories assigned to this project.</p>
+
+            <p class="no-project-categories">
+                No categories assigned to this project.
+            </p>
+
         <% } else { %>
-            <ul>
+
+            <ul class="project-category-list">
                 <% categories.forEach(category => { %>
                     <li>
                         <a href="/category/<%= category.category_id %>">
@@ -43,12 +84,17 @@
                     </li>
                 <% }) %>
             </ul>
+
         <% } %>
+
     </section>
 
-    <p>
-        <a href="/projects">Back to Upcoming Projects</a>
-    </p>
+    <nav class="project-details-navigation" aria-label="Project navigation">
+        <a href="/projects">
+            &larr; Back to Upcoming Projects
+        </a>
+    </nav>
+
 </main>
 
 <%- include('partials/footer') %>

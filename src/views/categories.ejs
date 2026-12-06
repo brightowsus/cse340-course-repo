@@ -1,18 +1,40 @@
 
 <%- include('partials/header') %>
 
-<main>
-    <h1><%= title %></h1>
+<main class="categories-page">
 
-    <ul>
-        <% categories.forEach(category => { %>
-            <li>
-                <a href="/category/<%= category.category_id %>">
-                    <%= category.name %>
-                </a>
-            </li>
-        <% }) %>
-    </ul>
+    <div class="categories-header">
+        <div>
+            <h1><%= title %></h1>
+            <p>Browse and manage your service project categories.</p>
+        </div>
+
+        <a href="/new-category" class="add-category-btn">
+            + Add New Category
+        </a>
+    </div>
+
+    <% if (categories.length === 0) { %>
+        <p>No categories have been created yet.</p>
+    <% } else { %>
+        <ul class="categories-list">
+            <% categories.forEach(category => { %>
+                <li class="category-item">
+                    <a href="/category/<%= category.category_id %>">
+                        <%= category.name %>
+                    </a>
+
+                    <a
+                        href="/edit-category/<%= category.category_id %>"
+                        class="edit-category-btn"
+                    >
+                        Edit
+                    </a>
+                </li>
+            <% }) %>
+        </ul>
+    <% } %>
+
 </main>
 
 <%- include('partials/footer') %>
