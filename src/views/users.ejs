@@ -1,0 +1,62 @@
+
+<%- include('partials/header') %>
+
+<main class="users-page">
+    <section class="page-header">
+        <h1><%= title %></h1>
+        <p>Manage and view all registered users in the system.</p>
+    </section>
+
+    <section class="users-container">
+        <div class="users-summary">
+            <h2>Registered Users</h2>
+            <p>
+                Total Users:
+                <strong><%= users.length %></strong>
+            </p>
+        </div>
+
+        <% if (users.length > 0) { %>
+            <div class="table-responsive">
+                <table class="users-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Name</th>
+                            <th>Email Address</th>
+                            <th>Role</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <% users.forEach((user, index) => { %>
+                            <tr>
+                                <td><%= index + 1 %></td>
+                                <td><strong><%= user.name %></strong></td>
+                                <td><%= user.email %></td>
+                                <td>
+                                    <span class="role-badge <%= user.role_name === 'admin' ? 'admin-role' : 'user-role' %>">
+                                        <%= user.role_name %>
+                                    </span>
+                                </td>
+                            </tr>
+                        <% }); %>
+                    </tbody>
+                </table>
+            </div>
+        <% } else { %>
+            <div class="empty-state">
+                <h3>No Users Found</h3>
+                <p>There are currently no registered users in the system.</p>
+            </div>
+        <% } %>
+
+        <div class="page-actions">
+            <a href="/dashboard" class="back-link">
+                &larr; Back to Dashboard
+            </a>
+        </div>
+    </section>
+</main>
+
+<%- include('partials/footer') %>

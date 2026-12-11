@@ -1,5 +1,19 @@
 
+
 import express from 'express';
+
+import {
+    showUserRegistrationForm,
+    processUserRegistrationForm,
+    showLoginForm,
+    processLoginForm,
+    processLogout,
+    requireLogin,
+    requireRole,
+    showDashboard,
+    showUsers
+} from './controllers/users.js';
+
 
 import {
     showProjectsPage,
@@ -36,27 +50,56 @@ import {
 const router = express.Router();
 
 // =====================================
+// DASHBOARD AND USER AUTHENTICATION
+// =====================================
+
+router.get('/dashboard', requireLogin, showDashboard);
+// Display all registered users (admin only)
+router.get(
+    '/users',
+    requireRole('admin'),
+    showUsers
+);
+
+router.get('/login', showLoginForm);
+router.post('/login', processLoginForm);
+router.get('/logout', processLogout);
+
+router.get('/register', showUserRegistrationForm);
+router.post('/register', processUserRegistrationForm);
+
+// =====================================
 // SERVICE PROJECTS
 // =====================================
 
-// Create new project
-router.get('/new-project', showNewProjectForm);
+// Display projects (public)
+router.get('/projects', showProjectsPage);
+router.get('/project/:id', showProjectDetailsPage);
+
+// Create new project (admin only)
+router.get(
+    '/new-project',
+    requireRole('admin'),
+    showNewProjectForm
+);
 
 router.post(
     '/new-project',
+    requireRole('admin'),
     projectValidation,
     processNewProjectForm
 );
 
-// Display projects
-router.get('/projects', showProjectsPage);
-router.get('/project/:id', showProjectDetailsPage);
-
-// Edit project
-router.get('/edit-project/:id', showEditProjectForm);
+// Edit project (admin only)
+router.get(
+    '/edit-project/:id',
+    requireRole('admin'),
+    showEditProjectForm
+);
 
 router.post(
     '/edit-project/:id',
+    requireRole('admin'),
     projectValidation,
     processEditProjectForm
 );
@@ -65,24 +108,34 @@ router.post(
 // ORGANIZATIONS
 // =====================================
 
-// Display organizations
+// Display organizations (public)
 router.get('/organizations', showOrganizationsPage);
 router.get('/organization/:id', showOrganizationDetailsPage);
 
-// Create organization
-router.get('/new-organization', showNewOrganizationForm);
+// Create organization (admin only)
+router.get(
+    '/new-organization',
+    requireRole('admin'),
+    showNewOrganizationForm
+);
 
 router.post(
     '/new-organization',
+    requireRole('admin'),
     organizationValidation,
     processNewOrganizationForm
 );
 
-// Edit organization
-router.get('/edit-organization/:id', showEditOrganizationForm);
+// Edit organization (admin only)
+router.get(
+    '/edit-organization/:id',
+    requireRole('admin'),
+    showEditOrganizationForm
+);
 
 router.post(
     '/edit-organization/:id',
+    requireRole('admin'),
     organizationValidation,
     processEditOrganizationForm
 );
@@ -91,36 +144,48 @@ router.post(
 // CATEGORIES
 // =====================================
 
-// Display categories
+// Display categories (public)
 router.get('/categories', showCategoriesPage);
 router.get('/category/:id', showCategoryDetailsPage);
 
-// Create category
-router.get('/new-category', showNewCategoryForm);
+// Create category (admin only)
+router.get(
+    '/new-category',
+    requireRole('admin'),
+    showNewCategoryForm
+);
 
 router.post(
     '/new-category',
+    requireRole('admin'),
     categoryValidation,
     processNewCategoryForm
 );
 
-// Edit category
-router.get('/edit-category/:id', showEditCategoryForm);
+// Edit category (admin only)
+router.get(
+    '/edit-category/:id',
+    requireRole('admin'),
+    showEditCategoryForm
+);
 
 router.post(
     '/edit-category/:id',
+    requireRole('admin'),
     categoryValidation,
     processEditCategoryForm
 );
 
-// Assign categories to projects
+// Assign categories to projects (admin only)
 router.get(
     '/assign-categories/:projectId',
+    requireRole('admin'),
     showAssignCategoriesForm
 );
 
 router.post(
     '/assign-categories/:projectId',
+    requireRole('admin'),
     processAssignCategoriesForm
 );
 

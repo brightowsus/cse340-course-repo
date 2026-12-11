@@ -196,3 +196,47 @@ JOIN public.project_category pc
 JOIN public.categories c
     ON pc.category_id = c.category_id
 ORDER BY p.project_id, c.name;
+
+
+
+-- =====================================
+-- CSE 340 WEEK 05
+-- Authentication and Authorization
+-- =====================================
+
+-- 1. Create Roles Table
+CREATE TABLE roles (
+    role_id SERIAL PRIMARY KEY,
+    role_name VARCHAR(50) UNIQUE NOT NULL,
+    role_description TEXT
+);
+
+-- 2. Insert Initial Roles
+INSERT INTO roles (role_name, role_description) VALUES
+    ('user', 'Standard user with basic access'),
+    ('admin', 'Administrator with full system access');
+
+-- 3. Create Users Table
+CREATE TABLE users (
+    user_id SERIAL PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    email VARCHAR(100) UNIQUE NOT NULL,
+    password_hash VARCHAR(255) NOT NULL,
+    role_id INTEGER REFERENCES roles(role_id),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- 4. Verify Roles
+SELECT * FROM roles;
+
+-- 5. Verify Users and Roles Relationship
+SELECT
+    u.user_id,
+    u.name,
+    u.email,
+    r.role_name,
+    r.role_description
+FROM users u
+JOIN roles r ON u.role_id = r.role_id;
+
+

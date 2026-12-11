@@ -1,3 +1,4 @@
+
 import dotenv from 'dotenv';
 dotenv.config();
 
@@ -10,7 +11,6 @@ import routes from './src/routes.js';
 import flash from './src/middleware/flash.js';
 
 import { testConnection } from './src/models/db.js';
-
 
 // Define the application environment
 const NODE_ENV = process.env.NODE_ENV?.toLowerCase() || 'production';
@@ -55,9 +55,15 @@ app.use(express.static(path.join(__dirname, 'public')));
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 
-// Make NODE_ENV available to all EJS templates
+// Make user information and environment available to all EJS templates
 app.use((req, res, next) => {
+    res.locals.isLoggedIn = !!(req.session && req.session.user);
+
+    // Make the current user and their role available to EJS views
+    res.locals.user = req.session.user || null;
+
     res.locals.NODE_ENV = NODE_ENV;
+
     next();
 });
 
@@ -83,9 +89,6 @@ app.get('/', async (req, res, next) => {
         next(error);
     }
 });
-
-
-
 
 // Catch-all route for 404 errors
 app.use((req, res, next) => {

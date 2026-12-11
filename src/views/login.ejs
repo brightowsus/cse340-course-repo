@@ -1,0 +1,47 @@
+<%- include('partials/header') %>
+
+<main>
+    <h1><%= title %></h1>
+
+    <% if (typeof messages !== 'undefined' && messages.error) { %>
+        <p class="error"><%= messages.error %></p>
+    <% } %>
+
+    <% if (typeof messages !== 'undefined' && messages.success) { %>
+        <p class="success"><%= messages.success %></p>
+    <% } %>
+
+    <% if (typeof messages === 'undefined' && false) { %>
+        <!-- No action needed; this keeps the template safe if messages are not configured. -->
+    <% } %>
+
+    <% if (typeof query !== 'undefined' && query.loggedOut === 'true') { %>
+        <p class="success">You have logged out successfully.</p>
+    <% } %>
+
+    <form action="/login" method="POST">
+        <div class="form-group">
+            <label for="email">Email (Username)</label>
+            <input
+                type="email"
+                id="email"
+                name="email"
+                required
+            />
+        </div>
+
+        <div class="form-group">
+            <label for="password">Password</label>
+            <input
+                type="password"
+                id="password"
+                name="password"
+                required
+            />
+        </div>
+
+        <button type="submit">Login</button>
+    </form>
+</main>
+
+<%- include('partials/footer') %>
