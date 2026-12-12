@@ -9,12 +9,14 @@
             <p>View the details and categories of this service project.</p>
         </div>
 
-        <a
-            href="/edit-project/<%= project.project_id %>"
-            class="edit-project-details-btn"
-        >
-            Edit Project
-        </a>
+        <% if (user && user.role_name === 'admin') { %>
+            <a
+                href="/edit-project/<%= project.project_id %>"
+                class="edit-project-details-btn"
+            >
+                Edit Project
+            </a>
+        <% } %>
     </div>
 
     <section class="project-details-section">
@@ -48,8 +50,6 @@
 
         </div>
     </section>
-
-
 
     <!-- PROJECT VOLUNTEERING -->
     <% if (user) { %>
@@ -95,7 +95,6 @@
 
     <% } %>
 
-
     <section
         class="project-categories-section"
         aria-labelledby="categories-heading"
@@ -106,12 +105,14 @@
                 <p>Categories associated with this service project.</p>
             </div>
 
-            <a
-                href="/assign-categories/<%= project.project_id %>"
-                class="edit-project-categories-btn"
-            >
-                Edit Categories
-            </a>
+            <% if (user && user.role_name === 'admin') { %>
+                <a
+                    href="/assign-categories/<%= project.project_id %>"
+                    class="edit-project-categories-btn"
+                >
+                    Edit Categories
+                </a>
+            <% } %>
         </div>
 
         <% if (categories.length === 0) { %>

@@ -76,9 +76,6 @@ app.use((req, res, next) => {
     next();
 });
 
-// Register application routes
-app.use(routes);
-
 // Home page
 app.get('/', async (req, res, next) => {
     try {
@@ -89,6 +86,11 @@ app.get('/', async (req, res, next) => {
         next(error);
     }
 });
+
+
+// Register application routes
+app.use(routes);
+
 
 // Catch-all route for 404 errors
 app.use((req, res, next) => {

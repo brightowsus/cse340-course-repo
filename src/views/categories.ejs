@@ -9,9 +9,11 @@
             <p>Browse and manage your service project categories.</p>
         </div>
 
-        <a href="/new-category" class="add-category-btn">
-            + Add New Category
-        </a>
+        <% if (user && user.role_name === 'admin') { %>
+            <a href="/new-category" class="add-category-btn">
+                + Add New Category
+            </a>
+        <% } %>
     </div>
 
     <% if (categories.length === 0) { %>
@@ -24,12 +26,14 @@
                         <%= category.name %>
                     </a>
 
-                    <a
-                        href="/edit-category/<%= category.category_id %>"
-                        class="edit-category-btn"
-                    >
-                        Edit
-                    </a>
+                    <% if (user && user.role_name === 'admin') { %>
+                        <a
+                            href="/edit-category/<%= category.category_id %>"
+                            class="edit-category-btn"
+                        >
+                            Edit
+                        </a>
+                    <% } %>
                 </li>
             <% }) %>
         </ul>

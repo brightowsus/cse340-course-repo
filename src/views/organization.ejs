@@ -39,11 +39,13 @@
         <p>No service projects available for this organization yet.</p>
     <% } %>
 
-    <p>
-        <a href="/edit-organization/<%= organizationDetails.organization_id %>">
-            Edit Organization
-        </a>
-    </p>
+    <% if (user && user.role_name === 'admin') { %>
+        <p>
+            <a href="/edit-organization/<%= organizationDetails.organization_id %>">
+                Edit Organization
+            </a>
+        </p>
+    <% } %>
 
     <p>
         <a href="/organizations">Back to Organizations</a>

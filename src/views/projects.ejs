@@ -9,9 +9,11 @@
             <p>Browse and manage upcoming service projects.</p>
         </div>
 
-        <a href="/new-project" class="add-project-btn">
-            + Add New Service Project
-        </a>
+        <% if (user && user.role_name === 'admin') { %>
+            <a href="/new-project" class="add-project-btn">
+                + Add New Service Project
+            </a>
+        <% } %>
     </div>
 
     <% if (projects.length === 0) { %>
