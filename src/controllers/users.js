@@ -7,6 +7,11 @@ import {
     getAllUsers
 } from '../models/users.js';
 
+
+import {
+    getVolunteerProjects
+} from '../models/volunteers.js';
+
 // Display registration form
 const showUserRegistrationForm = (req, res) => {
     res.render('register', { title: 'Register' });
@@ -154,15 +159,27 @@ const showUsers = async (req, res) => {
     }
 };
 
-// Display user dashboard
-const showDashboard = (req, res) => {
-    const user = req.session.user;
 
-    res.render('dashboard', {
-        title: 'Dashboard',
-        name: user.name,
-        email: user.email
-    });
+// Display user dashboard
+const showDashboard = async (req, res, next) => {
+    try {
+        const user = req.session.user;
+
+        const volunteerProjects = await getVolunteerProjects(
+            user.user_id
+        );
+
+        res.render('dashboard', {
+            title: 'Dashboard',
+            user,
+            name: user.name,
+            email: user.email,
+            volunteerProjects
+        });
+
+    } catch (error) {
+        next(error);
+    }
 };
 
 

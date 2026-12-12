@@ -49,6 +49,53 @@
         </div>
     </section>
 
+
+
+    <!-- PROJECT VOLUNTEERING -->
+    <% if (user) { %>
+
+        <section class="project-volunteer-section">
+
+            <div>
+                <h2>Volunteer for This Project</h2>
+                <p>
+                    Get involved and make a difference in your community.
+                </p>
+            </div>
+
+            <% if (isVolunteer) { %>
+
+                <p class="volunteer-success-message">
+                    You are volunteering for this project!
+                </p>
+
+                <form
+                    action="/project/<%= project.project_id %>/remove-volunteer"
+                    method="POST"
+                >
+                    <button type="submit" class="remove-volunteer-btn">
+                        Remove Myself as Volunteer
+                    </button>
+                </form>
+
+            <% } else { %>
+
+                <form
+                    action="/project/<%= project.project_id %>/volunteer"
+                    method="POST"
+                >
+                    <button type="submit" class="volunteer-btn">
+                        Volunteer for This Project
+                    </button>
+                </form>
+
+            <% } %>
+
+        </section>
+
+    <% } %>
+
+
     <section
         class="project-categories-section"
         aria-labelledby="categories-heading"

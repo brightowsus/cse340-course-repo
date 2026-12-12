@@ -41,15 +41,37 @@ if (process.env.NODE_ENV === 'development' && process.env.ENABLE_SQL_LOGGING ===
     db = pool;
 }
 
-const testConnection = async() => {
+
+
+const testConnection = async () => {
     try {
-        const result = await db.query('SELECT NOW() as current_time');
-        console.log('Database connection successful:', result.rows[0].current_time);
+        // Check database connection and current database
+        const result = await db.query(`
+            SELECT
+                current_database() AS database_name,
+                current_schema() AS schema_name,
+                NOW() AS current_time
+        `);
+
+        console.log('Database connection successful:', result.rows[0]);
+
+        // Check whether the volunteer table exists
+        const tableCheck = await db.query(`
+            SELECT table_name
+            FROM information_schema.tables
+            WHERE table_schema = 'public'
+            AND table_name = 'project_volunteers'
+        `);
+
+        console.log('Volunteer table check:', tableCheck.rows);
+
         return true;
+
     } catch (error) {
         console.error('Database connection failed:', error.message);
         throw error;
     }
 };
+
 
 export { db as default, testConnection };

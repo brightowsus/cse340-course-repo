@@ -1,22 +1,92 @@
 
 <%- include('partials/header') %>
 
-<main>
+<main class="dashboard-page">
+
     <h1><%= title %></h1>
 
-    <h2>Welcome to Your Dashboard</h2>
+    <section class="dashboard-welcome">
+        <h2>Welcome to Your Dashboard</h2>
 
-    <p>Name: <%= name %></p>
-    <p>Email: <%= email %></p>
+        <p>Name: <%= name %></p>
+        <p>Email: <%= email %></p>
+    </section>
 
     <% if (user && user.role_name === 'admin') { %>
-        <section>
+
+        <section class="admin-management-section">
             <h2>Admin Management</h2>
+
             <p>
                 <a href="/users">Manage Users</a>
             </p>
         </section>
+
     <% } %>
+
+    <!-- VOLUNTEER PROJECTS -->
+    <section class="my-volunteer-projects">
+
+        <h2>My Volunteer Projects</h2>
+
+        <p>
+            Here are the service projects you have signed up to volunteer for.
+        </p>
+
+        <% if (volunteerProjects && volunteerProjects.length > 0) { %>
+
+            <div class="volunteer-project-list">
+
+                <% volunteerProjects.forEach(project => { %>
+
+                    <article class="volunteer-project-card">
+
+                        <h3>
+                            <a href="/project/<%= project.project_id %>">
+                                <%= project.title %>
+                            </a>
+                        </h3>
+
+                        <p>
+                            <strong>Location:</strong>
+                            <%= project.location %>
+                        </p>
+
+                        <p>
+                            <strong>Date:</strong>
+                            <%= new Date(project.date).toLocaleDateString('en-GB') %>
+                        </p>
+
+                        <p><%= project.description %></p>
+
+                        <form
+                            action="/project/<%= project.project_id %>/remove-volunteer"
+                            method="POST"
+                        >
+                            <button type="submit">
+                                Remove Myself
+                            </button>
+                        </form>
+
+                    </article>
+
+                <% }) %>
+
+            </div>
+
+        <% } else { %>
+
+            <p>
+                You have not signed up to volunteer for any projects yet.
+            </p>
+
+            <a href="/projects">
+                Explore Upcoming Projects
+            </a>
+
+        <% } %>
+
+    </section>
 
 </main>
 

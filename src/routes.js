@@ -22,7 +22,9 @@ import {
     processNewProjectForm,
     projectValidation,
     showEditProjectForm,
-    processEditProjectForm
+    processEditProjectForm,
+    volunteerForProject,
+    removeVolunteerFromProject
 } from './controllers/projects.js';
 
 import {
@@ -103,6 +105,26 @@ router.post(
     projectValidation,
     processEditProjectForm
 );
+
+
+// =====================================
+// PROJECT VOLUNTEERING
+// =====================================
+
+// Volunteer for a project (logged-in users only)
+router.post(
+    '/project/:id/volunteer',
+    requireLogin,
+    volunteerForProject
+);
+
+// Remove volunteer signup (logged-in users only)
+router.post(
+    '/project/:id/remove-volunteer',
+    requireLogin,
+    removeVolunteerFromProject
+);
+
 
 // =====================================
 // ORGANIZATIONS
